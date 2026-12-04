@@ -1,0 +1,87 @@
+/* Shared CMIT visual identity for Control de Horas. */
+:root {
+  color-scheme: light;
+  --cmit-navy: #10233f;
+  --cmit-blue: #173b67;
+  --cmit-cyan: #16a6c9;
+  --cmit-ink: #172435;
+  --cmit-muted: #64748b;
+  --cmit-line: #dce5ee;
+  --cmit-surface: #ffffff;
+  --cmit-bg: #f3f6fa;
+  --cmit-shadow: 0 18px 48px rgba(16, 35, 63, .11);
+}
+
+* { box-sizing: border-box; }
+html, body { min-height: 100%; }
+body {
+  color: var(--cmit-ink);
+  background: radial-gradient(ellipse at 15% 0%, #e3f3f8 0, transparent 35%), var(--cmit-bg);
+  font-family: Inter, "Segoe UI", Arial, sans-serif;
+}
+.site-header {
+  width: 100%; height: auto; min-height: 84px; padding: 20px clamp(20px, 5vw, 72px);
+  background: var(--cmit-navy); color: #fff; text-align: left;
+  box-shadow: 0 5px 18px rgba(16,35,63,.18); border-bottom: 3px solid var(--cmit-cyan);
+}
+.site-header h1 { margin: 0; color: #fff; font-size: clamp(1.2rem, 2vw, 1.55rem); font-weight: 700; letter-spacing: -.025em; }
+.site-header h1::before {
+  content: "CM"; display: inline-grid; place-items: center; width: 38px; height: 38px; margin-right: 13px;
+  border: 1px solid rgba(255,255,255,.35); border-radius: 10px; color: #72d7e8; font-size: 1rem; letter-spacing: -.06em;
+  vertical-align: middle;
+}
+.site-header:hover h1 { font-size: clamp(1.2rem, 2vw, 1.55rem); }
+.body-container { display: flex; flex: 1 0 auto; justify-content: center; align-items: center; height: auto; min-height: 68vh; padding: 48px 20px; }
+.container { width: min(100% - 40px, 1200px); height: auto; margin: 0 auto; padding: 42px 0 56px; overflow: visible; }
+.login-container, .admin-container, #register-form {
+  width: min(100%, 520px); max-width: 520px; margin: 0 auto; padding: clamp(26px, 5vw, 42px);
+  color: var(--cmit-ink); background: var(--cmit-surface); border: 1px solid rgba(220,229,238,.9);
+  border-radius: 18px; box-shadow: var(--cmit-shadow); text-align: left;
+}
+#register-form { max-width: 720px; }
+h1 { color: var(--cmit-navy); font-size: clamp(1.55rem, 3vw, 2rem); letter-spacing: -.035em; }
+.login-container h1, .admin-container > h1, .container > h1 { text-align: left; margin-bottom: 24px; }
+.admin-container > p { padding: 14px 16px; color: var(--cmit-blue); background: #eaf7fa; border-radius: 10px; text-align: left; }
+input, select, button, textarea {
+  font: inherit; border-radius: 9px; transition: border-color .18s ease, box-shadow .18s ease, background .18s ease, transform .18s ease;
+}
+input, select, textarea {
+  color: var(--cmit-ink); background: #fff; border: 1px solid var(--cmit-line);
+}
+input, select { min-height: 46px; padding: 11px 13px; }
+input:focus, select:focus, textarea:focus { outline: none; border-color: var(--cmit-cyan); box-shadow: 0 0 0 4px rgba(22,166,201,.14); }
+button, #filtrar {
+  min-height: 46px; padding: 11px 18px; color: #fff; background: var(--cmit-blue); border: 0;
+  font-weight: 650; cursor: pointer; box-shadow: 0 7px 16px rgba(23,59,103,.16);
+}
+button:hover, #filtrar:hover { background: var(--cmit-cyan); transform: translateY(-1px); }
+.login-container button, #horas-form button { background: var(--cmit-cyan); }
+.login-container button:hover, #horas-form button:hover { background: #0787aa; }
+a, .view-link { color: #087d9c; font-weight: 600; text-decoration: none; }
+a:hover, .view-link:hover { color: var(--cmit-blue); text-decoration: underline; }
+.login-container a, .admin-container > a { display: inline-block; margin-top: 20px; text-align: left; }
+.site-footer { width: 100%; height: auto; flex-shrink: 0; padding: 22px clamp(20px, 5vw, 72px); color: #d7e2ef; background: #0b192d; text-align: left; font-size: .9rem; }
+.site-footer p { margin: 4px 0; color: #d7e2ef; text-align: left; }
+.site-footer a { display: inline; color: #65d0e1; font-weight: 500; }
+.site-footer .footer-link { margin: 0 8px; }
+.logout-btn, #registerBtn { background: var(--cmit-blue); }
+#logoutBtn { background: #a83d48; }
+#logoutBtn:hover { background: #8c2733; }
+#horas-table { overflow: hidden; border: 1px solid var(--cmit-line); border-radius: 12px; box-shadow: var(--cmit-shadow); }
+#horas-table th { background: var(--cmit-navy); }
+#horas-table td { border-color: #e7edf3; }
+#horas-table tbody tr:nth-child(even) { background: #f5f9fc; }
+#horas-table tbody tr:hover { background: #eaf7fa; }
+#header { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; margin: 20px 0; padding: 18px; background: #fff; border: 1px solid var(--cmit-line); border-radius: 12px; }
+#header label { color: var(--cmit-muted); font-weight: 600; }
+#mes, #anio, #empresa, #filtrar { margin: 0; }
+#horas-container { overflow-x: auto; }
+@media (max-width: 640px) {
+  .site-header { min-height: 72px; padding: 16px 20px; }
+  .body-container { min-height: 65vh; padding: 28px 16px; }
+  .login-container, .admin-container, #register-form { padding: 24px 20px; }
+  .container { width: calc(100% - 32px); padding-top: 28px; }
+  .site-footer { padding: 20px; }
+  #header { align-items: stretch; }
+  #horas-table th, #horas-table td { padding: 9px; white-space: nowrap; }
+}
